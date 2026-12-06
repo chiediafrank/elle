@@ -23,7 +23,8 @@ jobs:
           mkdir -p _site /tmp/x
           unzip -o elle-sito.zip -d /tmp/x
           cp -r /tmp/x/elle-sito/. _site/
-          if [ -f extra.js ]; then cp extra.js _site/ && sed -i 's#</body>#<script src="extra.js?v=1"></script></body>#' _site/index.html; fi
+          V=${GITHUB_SHA::7}
+          if [ -f extra.js ]; then cp extra.js _site/ && sed -i "s#</body>#<script src=\"extra.js?v=$V\"></script></body>#" _site/index.html; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
