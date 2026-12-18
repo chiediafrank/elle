@@ -23,6 +23,10 @@ jobs:
           mkdir -p _site /tmp/x
           unzip -o elle-sito.zip -d /tmp/x
           cp -r /tmp/x/elle-sito/. _site/
+          if [ -f aggiornamento.patch.gz ] && echo "6ae193606d78b93a988c13b9b4a305f53e0ec0780d06b947ff10c8cd932d4202  _site/index.html" | sha256sum -c --quiet; then
+            gunzip -c aggiornamento.patch.gz | patch _site/index.html
+            echo "ce91960fde31e4d1fd9763e7042be57866cfe11cd979ede89fb4a2db478ccd1c  _site/index.html" | sha256sum -c
+          fi
           V=${GITHUB_SHA::7}
           if [ -f extra.js ]; then cp extra.js _site/ && sed -i "s#</body>#<script src=\"extra.js?v=$V\"></script></body>#" _site/index.html; fi
           touch _site/.nojekyll
